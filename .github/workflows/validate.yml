@@ -32,10 +32,10 @@ jobs:
       - name: Validate plain manifests
         run: |
           # Gateway API kinds have no built-in schema, so unknown kinds are skipped, not failed.
-          find 0*-*/manifests -name '*.yaml' -not -name 'kustomization.yaml' -not -name 'kubeadm-config.yaml' -print0 \
+          find unit-*/lesson-*/manifests -name '*.yaml' -not -name 'kustomization.yaml' -not -name 'kubeadm-config.yaml' -print0 \
             | xargs -0 kubeconform -strict -ignore-missing-schemas -summary
       - name: Render Kustomize overlay
-        run: kubectl kustomize 02-workloads-scheduling/manifests/kustomize/overlays/prod | kubeconform -strict -ignore-missing-schemas -summary
+        run: kubectl kustomize unit-2-workloads-scheduling/lesson-07-using-templating-tools/manifests/kustomize/overlays/prod | kubeconform -strict -ignore-missing-schemas -summary
       - name: YAML well-formed (all files)
         run: |
           pip install --quiet pyyaml

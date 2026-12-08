@@ -105,7 +105,7 @@ sudo crictl ps -a ; sudo crictl logs <id>
 | | |
 |---|---|
 | `kubectl exec pod -- cmd` | the `--` is required on current versions |
-| kubeadm config API | `kubeadm.k8s.io/v1beta4` (v1beta3 is rejected by current kubeadm) |
+| kubeadm config API | `kubeadm.k8s.io/v1beta4` (v1beta3 is deprecated; convert old files with `kubeadm config migrate`) |
 | etcd restore | restores into a **new** `--data-dir`; then change the `hostPath` in `etcd.yaml` |
 | Static pod manifests | `/etc/kubernetes/manifests/`; never keep backups of a manifest in that directory |
 | Pod spec edits | most fields are immutable: delete and recreate (`k replace --force -f x.yaml`) |

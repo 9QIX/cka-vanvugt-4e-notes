@@ -6,6 +6,10 @@
 #   K8S_MINOR  Kubernetes package channel, e.g. v1.37   (default: v1.37)
 #   NODE_IP    This node's IP. Pins kubelet --node-ip. Needed on VMs with
 #              more than one NIC (Vagrant host-only + NAT), harmless otherwise.
+#   CONTAINERD_VERSION / RUNC_VERSION  e.g. v2.4.3 / v1.3.0 (default: latest
+#              GitHub release). Kubernetes 1.36+ needs containerd 2.x, and the
+#              Ubuntu 24.04 'containerd' package is 1.x, so the official release
+#              binaries are installed instead.
 set -euo pipefail
 
 K8S_MINOR="${K8S_MINOR:-v1.37}"
@@ -32,13 +36,27 @@ net.ipv4.ip_forward                 = 1
 EOF
 sysctl --system >/dev/null
 
-echo "==> [3/5] containerd (systemd cgroup driver)"
+echo "==> [3/5] containerd 2.x + runc from the official releases (systemd cgroup driver)"
 apt-get update -y
-apt-get install -y containerd apt-transport-https ca-certificates curl gpg jq git nfs-common
+apt-get install -y apt-transport-https ca-certificates curl gpg jq git nfs-common
+ARCH="$(dpkg --print-architecture)"        # amd64 or arm64
+latest() { curl -fsSL "https://api.github.com/repos/$1/releases/latest" | jq -r .tag_name; }
+CONTAINERD_VERSION="${CONTAINERD_VERSION:-$(latest containerd/containerd)}"
+RUNC_VERSION="${RUNC_VERSION:-$(latest opencontainers/runc)}"
+[[ "$CONTAINERD_VERSION" =~ ^v2\. ]] || { echo "Need containerd v2.x (got '$CONTAINERD_VERSION'); set CONTAINERD_VERSION=v2.x.y"; exit 1; }
+[[ "$RUNC_VERSION" =~ ^v[0-9] ]] || { echo "Could not resolve runc; set RUNC_VERSION=v1.x.y"; exit 1; }
+echo "    containerd ${CONTAINERD_VERSION}, runc ${RUNC_VERSION}, ${ARCH}"
+curl -fsSL -o /tmp/containerd.tgz   "https://github.com/containerd/containerd/releases/download/${CONTAINERD_VERSION}/containerd-${CONTAINERD_VERSION#v}-linux-${ARCH}.tar.gz"
+tar -C /usr/local -xzf /tmp/containerd.tgz
+curl -fsSL -o /tmp/runc "https://github.com/opencontainers/runc/releases/download/${RUNC_VERSION}/runc.${ARCH}"
+install -m 755 /tmp/runc /usr/local/sbin/runc
+curl -fsSL -o /etc/systemd/system/containerd.service   "https://raw.githubusercontent.com/containerd/containerd/${CONTAINERD_VERSION}/containerd.service"
 mkdir -p /etc/containerd
 containerd config default >/etc/containerd/config.toml
 sed -i 's/SystemdCgroup = false/SystemdCgroup = true/' /etc/containerd/config.toml
-systemctl enable containerd
+grep -q 'SystemdCgroup = true' /etc/containerd/config.toml   || { echo "Could not set SystemdCgroup = true in /etc/containerd/config.toml"; exit 1; }
+systemctl daemon-reload
+systemctl enable --now containerd
 systemctl restart containerd
 
 echo "==> [4/5] kubeadm, kubelet, kubectl from pkgs.k8s.io (${K8S_MINOR})"

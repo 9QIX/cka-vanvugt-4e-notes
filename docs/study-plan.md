@@ -29,14 +29,14 @@ The Saturday timer · etcd restore · a node upgrade · one NetworkPolicy · one
 
 | Week | Focus | Course unit | Do (hands-on) | Lab links |
 |---|---|---|---|---|
-| 1 | The cluster | Unit 1, lessons 1-3 | Build 3 nodes, snapshot, static pods, `crictl`, cordon/drain | [lab-setup](../lab-setup/README.md), [01 · labs 01, 02, 06](../01-cluster-setup/README.md) |
-| 2 | etcd, upgrade, RBAC | Unit 1, lessons 4-5 | etcd backup/restore, one-minor upgrade, Role/binding/ServiceAccount/user cert | [01 · labs 03, 04, 05](../01-cluster-setup/README.md) |
-| 3 | Workloads | Unit 2, lessons 6-8 | controllers, init/sidecar, HPA, Helm, Kustomize, taints, quota | [02 · labs 01-06](../02-workloads-scheduling/README.md) |
-| 4 | Networking | Unit 3 | Services, Ingress, Gateway API + TLS, NetworkPolicy, CoreDNS | [03 · labs 01-04](../03-networking/README.md) |
-| 5 | Storage + troubleshooting | Units 4, 5 | PV/PVC/StorageClass; **break & fix drills** | [04](../04-storage/README.md), [05](../05-troubleshooting/README.md) |
+| 1 | The cluster | Unit 1, lessons 1-3 | Build 3 nodes, snapshot, static pods, `crictl`, cordon/drain | [lab-setup](../lab-setup/README.md), [Lessons 1-3](../unit-1-cluster-setup/README.md) |
+| 2 | etcd, upgrade, RBAC | Unit 1, lessons 4-5 | etcd backup/restore, one-minor upgrade, Role/binding/ServiceAccount/user cert | [Lessons 4-5](../unit-1-cluster-setup/README.md) |
+| 3 | Workloads | Unit 2, lessons 6-8 | controllers, init/sidecar, HPA, Helm, Kustomize, taints, quota | [Lessons 6-8](../unit-2-workloads-scheduling/README.md) |
+| 4 | Networking | Unit 3 | Services, Ingress, Gateway API + TLS, NetworkPolicy, CoreDNS | [Lessons 9-10](../unit-3-networking/README.md) |
+| 5 | Storage + troubleshooting | Units 4, 5 | PV/PVC/StorageClass; **break & fix drills** | [Lessons 11-12](../unit-4-storage/README.md), [Lesson 13](../unit-5-troubleshooting/README.md) |
 | 6 | Gaps and redo | none new | docs on CRDs/operators, CNI/CSI/CRI; redo the 5 slowest tasks | [version notes](version-notes.md) |
-| 7 | Practice exam 1 | Unit 6 | 2 h timed, solutions closed; redo misses | [exam 1](../06-practice-exams/exam-1.md) |
-| 8 | Practice exam 2 | Unit 6 | 2 h timed; write the "tasks > 7 min" list | [exam 2](../06-practice-exams/exam-2.md) |
+| 7 | Practice exam 1 | Unit 6 | 2 h timed, solutions closed; redo misses | [exam 1](../unit-6-sample-exams/exam-1.md) |
+| 8 | Practice exam 2 | Unit 6 | 2 h timed; write the "tasks > 7 min" list | [exam 2](../unit-6-sample-exams/exam-2.md) |
 | 9 | Simulator 1 | - | killer.sh session 1, then only the misses | |
 | 10 | Simulator 2, then the gate | - | killer.sh session 2; redo every miss | |
 

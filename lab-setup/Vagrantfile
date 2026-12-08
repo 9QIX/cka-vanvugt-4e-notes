@@ -26,7 +26,7 @@ Vagrant.configure("2") do |config|
   config.vm.box = BOX
 
   # The whole repo is available on every node at /cka-repo (needed to run
-  # 05-troubleshooting/scripts/break.sh on a worker). /vagrant is just this folder.
+  # unit-5-troubleshooting/lesson-13-logging-monitoring-and-troubleshooting/scripts/break.sh on a worker). /vagrant is just this folder.
   config.vm.synced_folder "..", "/cka-repo"
 
   NODES.each do |name, n|

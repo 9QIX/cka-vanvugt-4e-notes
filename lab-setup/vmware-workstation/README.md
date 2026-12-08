@@ -2,7 +2,7 @@
 
 Vagrant's VMware provider needs a paid plugin. This path builds the same three nodes (`cp1`, `w1`, `w2`) straight from Ubuntu's official cloud image, using the tools that ship with Workstation (`ovftool`, `vmrun`, `vmware-vdiskmanager`) plus a small Python helper.
 
-You end up with **three Ubuntu 24.04 VMs with static IPs, SSH-key login, names in `/etc/hosts`, and this repo cloned: but no Kubernetes**. Building the cluster is [lab 01](../../01-cluster-setup/labs/01-build-cluster.md).
+You end up with **three Ubuntu 24.04 VMs with static IPs, SSH-key login, names in `/etc/hosts`, and this repo cloned: but no Kubernetes**. Building the cluster is [the Lesson 2 lab](../../unit-1-cluster-setup/lesson-02-creating-a-kubernetes-cluster-with-kubeadm/lesson-2-lab-building-a-kubernetes-cluster.md).
 
 ## Prerequisites
 
