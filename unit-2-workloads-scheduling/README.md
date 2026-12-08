@@ -4,6 +4,31 @@
 
 Short on exam weight, long on exam *speed*: most tasks here are "generate YAML with an imperative command, edit three lines, apply". The unit covers the workload controllers, the two templating tools the exam names (Helm and Kustomize), and every way to influence where the scheduler puts a pod.
 
+## 🗺️ How the three lessons fit together
+
+Lesson 7 decides **how the YAML is produced**, lesson 6 decides **what runs** (which controller keeps the pods alive), and lesson 8 decides **where it runs** and whether it is allowed to run at all.
+
+```mermaid
+flowchart LR
+  subgraph L7["Lesson 7: package"]
+    H["Helm chart<br/>+ values"]
+    KZ["Kustomize<br/>base + overlay"]
+  end
+  subgraph L6["Lesson 6: run"]
+    WL["Deployment, DaemonSet,<br/>StatefulSet, HPA"]
+    PODS["pods with init<br/>and sidecar containers"]
+  end
+  subgraph L8["Lesson 8: place"]
+    ADM["namespace admission:<br/>LimitRange, ResourceQuota"]
+    SCH["kube-scheduler:<br/>filter and score"]
+    NODE["node chosen:<br/>labels, taints, resources"]
+  end
+  H --> WL
+  KZ --> WL
+  WL -->|"controllers create"| PODS
+  PODS --> ADM --> SCH --> NODE
+```
+
 ## 🎯 You are done with this unit when
 
 - [ ] You can create a Deployment, DaemonSet, and StatefulSet from memory (imperative + `--dry-run=client -o yaml`).

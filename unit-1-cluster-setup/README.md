@@ -24,6 +24,26 @@ This is the unit where you *build the thing you will spend the rest of the cours
 
 Before Lesson 2, build (or at least read) the [lab setup](../lab-setup/README.md).
 
+## 🗺️ How the lessons build on each other
+
+```mermaid
+flowchart TB
+  L1["Lesson 1: architecture<br/>which component runs where"]
+  L2["Lesson 2: kubeadm<br/>CA, static pods, kubeconfig, CNI, join"]
+  L3["Lesson 3: manage nodes<br/>kubelet, crictl, static pods, drain"]
+  L4["Lesson 4: maintain<br/>metrics, etcd backup, upgrades, HA"]
+  L5["Lesson 5: secure<br/>API access, RBAC, securityContext"]
+  L1 -->|"the map you install"| L2
+  L2 -->|"the static pods and kubelet it left behind"| L3
+  L2 -->|"etcd certs and kubeadm config"| L4
+  L3 -->|"drain and crictl used in<br/>restore and upgrade"| L4
+  L2 -->|"cluster CA and kubeconfig users"| L5
+  L4 --> U2["Unit 2: workloads"]
+  L5 --> U2
+```
+
+Read the arrows as "uses what was built in": Lesson 2 creates every file and certificate that Lessons 3, 4 and 5 then inspect, back up, upgrade or extend. If something in a later lesson feels like magic, the explanation is usually in Lesson 1 or 2.
+
 ## ⚠️ Common mistakes (unit-wide)
 
 - Forgetting `--` hurts nobody in the lab, but `kubectl exec pod ls` fails on current versions. Write `kubectl exec pod -- ls`.

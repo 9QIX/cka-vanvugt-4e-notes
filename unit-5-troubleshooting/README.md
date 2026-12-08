@@ -4,6 +4,20 @@
 
 The course teaches the method in under an hour. The *skill* comes from breaking a cluster and fixing it, repeatedly, under a timer. The method, status tables and commands are in the [lesson 13 notes](lesson-13-logging-monitoring-and-troubleshooting/README.md); the drills use [`break.sh`](lesson-13-logging-monitoring-and-troubleshooting/scripts/break.sh).
 
+## 🗺️ The unit in one picture
+
+Every failure sits at one layer of the cluster, and each layer has its own evidence. Find the layer first, then use the matching tools.
+
+```mermaid
+flowchart TB
+  L1["Access: DNS, Ingress, Service, endpoints"] -->|"tools"| T1["describe ingress and svc, endpointslices, curl from a test pod"]
+  L2["Workload: pod phases and container states"] -->|"tools"| T2["get, describe, events, logs --previous, exec, debug"]
+  L3["Node: kubelet, containerd, pressure, certs"] -->|"tools"| T3["describe node, systemctl, journalctl, df, crictl"]
+  L4["Control plane: static pods"] -->|"tools"| T4["crictl ps -a, crictl logs, /etc/kubernetes/manifests"]
+  L1 --> L2 --> L3 --> L4
+  M["Monitoring: metrics-server"] -->|"tools"| T5["k top nodes, k top pods"]
+```
+
 ## 🎯 You are done with this unit when
 
 - [ ] You can name the first three commands you run for *any* failing workload without thinking.

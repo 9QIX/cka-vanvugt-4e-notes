@@ -4,6 +4,23 @@
 
 Storage on the exam means PVs, PVCs, StorageClasses and mounting them in pods. Lesson 11 does everything by hand; lesson 12 lets a provisioner create the PVs for you.
 
+## 🗺️ The unit in one picture
+
+Containers lose their files when they are replaced, so state lives in volumes. Lesson 11 covers the left side (pod volumes, static PVs, ConfigMaps and Secrets); lesson 12 adds the dashed path, where a StorageClass and a provisioner create the PV on demand.
+
+```mermaid
+flowchart LR
+  Pod["Pod"] -->|"emptyDir, hostPath"| PodVol["Pod volume<br/>lesson 11"]
+  Pod -->|"configMap, secret"| Cfg["ConfigMap and Secret files<br/>lesson 11"]
+  Pod -->|claimName| PVC["PVC<br/>request: size, mode, class"]
+  PVC -->|binds| PV["PV"]
+  Admin["Admin creates PV by hand<br/>lesson 11"] --> PV
+  PVC -.->|"storageClassName"| SC["StorageClass<br/>lesson 12"]
+  SC -.-> Prov["Provisioner or CSI driver<br/>lesson 12"]
+  Prov -.->|"creates"| PV
+  PV --> Back[("Real storage")]
+```
+
 ## 🎯 You are done with this unit when
 
 - [ ] You create a PV, a PVC and a Pod that mounts it, and prove data is shared (`kubectl exec … cat`).

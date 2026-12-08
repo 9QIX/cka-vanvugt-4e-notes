@@ -4,6 +4,24 @@
 
 How traffic reaches your apps (Services, Ingress, Gateway API, port-forward) and how you control it inside the cluster (CNI, DNS, NetworkPolicy). Expect several exam tasks from this unit, and networking shows up again in troubleshooting.
 
+## 🗺️ The unit on one page
+
+Every request in a cluster crosses the same layers. Lesson 9 covers the path *in* (top half), Lesson 10 the plumbing and the guard rails underneath (bottom half).
+
+```mermaid
+flowchart TB
+  U["External client"] -->|"DNS name"| GW["Ingress or Gateway controller<br/>Lesson 9.4 to 9.10"]
+  U -->|"node-ip:nodePort"| SVC
+  GW -->|"host and path rules"| SVC["Service + EndpointSlices<br/>Lesson 9.3"]
+  C["Client pod"] -->|"name lookup"| DNS["CoreDNS via kube-dns<br/>Lesson 10.2 and 10.5"]
+  C -->|"ClusterIP"| SVC
+  SVC -->|"kube-proxy rules"| NPOL{"NetworkPolicy allows it?<br/>Lesson 10.3 and 10.4"}
+  NPOL -->|yes| P["Target pod"]
+  NPOL -->|no| X["dropped"]
+  CNI["CNI plugin gives every pod an IP<br/>Lesson 9.2 and 10.1"] -.-> P
+  CNI -.-> C
+```
+
 ## 🎯 You are done with this unit when
 
 - [ ] You expose a Deployment with ClusterIP and NodePort, and explain how traffic reaches a pod.

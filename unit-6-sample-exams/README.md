@@ -7,6 +7,53 @@
 
 This unit follows the course's Unit 6 layout: first how to prepare and run a sample exam, then two full exams, then a summary of what to have nailed before you book.
 
+## 🧭 Context: where this unit fits
+
+- Units 1-5 teach each skill on its own. This unit tests them **mixed, under a clock**, the way the real exam does: about 15-20 hands-on tasks in 2 hours, each in its own cluster context.
+- The exam rewards **speed and verification** as much as knowledge: generating YAML, using the docs well, and checking your result before moving on.
+- Treat a practice exam as a **diagnostic**: the score matters less than the list of tasks that were slow or wrong, which sends you back to a specific lesson.
+
+```mermaid
+flowchart LR
+  L["Lessons 1-13<br/>one skill at a time"] --> E["Practice exam<br/>2 h, mixed tasks"]
+  E --> S{"Score >= 66 %<br/>and no task > 7 min?"}
+  S -- no --> R["Redo list:<br/>back to the lesson"]
+  R --> L
+  S -- yes --> K["killer.sh simulator"]
+  K --> B["Book the exam"]
+```
+
+### How the exam weights the domains
+
+```mermaid
+pie showData
+  title CKA domain weights
+  "Troubleshooting" : 30
+  "Cluster architecture, installation and configuration" : 25
+  "Services and networking" : 20
+  "Workloads and scheduling" : 15
+  "Storage" : 10
+```
+
+### Exam-day strategy for every task
+
+```mermaid
+flowchart TB
+  A["Read the task"] --> B["Run the context command<br/>shown in the task"]
+  B --> C{"Do I know how?"}
+  C -- yes --> D["Imperative command<br/>or $do > taskN.yaml"]
+  C -- "need syntax" --> E["kubectl explain or -h<br/>then kubernetes.io example"]
+  E --> D
+  D --> F["Apply"]
+  F --> G["Verify: get, describe,<br/>logs, curl, auth can-i"]
+  G --> H{"Correct and<br/>under ~7 min?"}
+  H -- yes --> I["Next task"]
+  H -- "stuck" --> J["Flag it, move on,<br/>come back at the end"]
+  J --> I
+```
+
+> 💡 Each task names a cluster context. Running a correct command against the wrong cluster scores zero, so switch context first, every time.
+
 ## 🎯 You are done with this unit when
 
 - [ ] You scored **≥ 66 %** on both exams, in 2 hours, docs only.
@@ -193,6 +240,56 @@ The course's exam solutions keep reusing the same reflexes. Every one is worth p
 | `persistentVolumeReclaimPolicy: Delete` | PV removed when its claim goes away (default for static PVs is `Retain`) |
 | `k exec -it pod -c container -- sh` | shell into one container of a multi-container pod |
 | `while true; do date >> /output/date.log; sleep 60; done` | "run every minute" loop for a busybox container |
+
+## 📖 Key terms
+
+| Term | Meaning |
+|---|---|
+| Context | the cluster + user + namespace triple in kubeconfig; each exam task tells you which one to use |
+| Imperative command | `kubectl create/run/expose ...`: creates an object without writing YAML; fastest when it covers the task |
+| `$do` | shell variable for `--dry-run=client -o yaml`, to generate YAML you then edit |
+| Weight | the share of the total score a task is worth; spend time in proportion |
+| Flagging | marking a task to revisit; the exam UI supports it |
+| Verification | proving the result with a read command before moving on |
+| Pass mark | 66 % on the CKA (the course's grade scripts use 70 %) |
+| killer.sh | the exam simulator included with the exam purchase; harder than the exam |
+| Allowed docs | kubernetes.io/docs, kubernetes.io/blog and helm.sh/docs; check the candidate handbook for the current list |
+
+## ✅ Self-check
+
+<details><summary>Q: You have 40 minutes left and three tasks: a 4 % RBAC task, a 10 % node troubleshooting task you are stuck on, and a 7 % NetworkPolicy task. What order?</summary>
+
+A: Do the ones you can finish quickly first (RBAC, then NetworkPolicy), banking 11 %, then return to the troubleshooting task with the time left. Never let one stuck task eat the time for several solvable ones.
+</details>
+
+<details><summary>Q: Why save generated YAML as task7.yaml instead of applying it straight from the pipe?</summary>
+
+A: So you can find it, fix it and re-apply it in seconds, and re-check it during the final review. It also makes partial work recoverable when you return to a flagged task.
+</details>
+
+<details><summary>Q: A task asks for a Deployment in namespace "limited". You created it in "default". Does it score?</summary>
+
+A: No. Graders check names, namespaces and paths literally. Delete it and recreate it with `-n limited`.
+</details>
+
+<details><summary>Q: Your NetworkPolicy allows the intended client. Is the task verified?</summary>
+
+A: Only half. Also prove that a client which should be blocked times out: test from the wrong namespace and from a pod without the label.
+</details>
+
+<details><summary>Q: The course's grade script fails a task you are sure you solved on cp1/w1/w2. Why?</summary>
+
+A: The scripts look nodes up by the course's names (`control`, `worker1`, `worker2` and so on). Build the course exams on VMs with those names.
+</details>
+
+## 🔗 References
+
+- [CKA certification page (Linux Foundation)](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/): current curriculum, domains and exam details
+- [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/): aliases, completion and the common commands
+- [kubectl command reference](https://kubernetes.io/docs/reference/kubectl/generated/kubectl/): every subcommand and flag
+- [Configure access to multiple clusters](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/): contexts and kubeconfig
+- [Helm docs](https://helm.sh/docs/): the other site allowed during the exam
+- [The course's public repo](https://github.com/sandervanvugt/cka): grade scripts for the course's sample exams
 
 ## After the exam: the redo loop
 
